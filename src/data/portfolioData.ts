@@ -1,0 +1,225 @@
+export interface ProfileLink {
+  label: string;
+  handle: string;
+  href: string;
+  kind: 'github' | 'linkedin' | 'leetcode' | 'email';
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  accent: 'sky' | 'amber' | 'indigo' | 'emerald';
+  items: string[];
+}
+
+export interface NanoGptStage {
+  id: string;
+  step: string;
+  title: string;
+  tensorShape: string;
+  summary: string;
+  codeHint: string;
+}
+
+export interface AmbientTrack {
+  id: string;
+  title: string;
+  mood: string;
+  bpm: number;
+  notes: number[];
+}
+
+export const PROFILE = {
+  firstName: 'bharat',
+  fullName: 'Bharat Patel',
+  university: 'Parul University',
+  semester: '6th Semester · B.Tech CSE',
+  targetRole: 'AI/ML & Software Development Intern',
+  email: 'bharat.patel270609@gmail.com',
+  tagline:
+    '6th-semester Computer Science student building from first principles—combining sharp algorithmic problem solving, transformer architecture study (nanoGPT), and a deep love for music-fueled focus.',
+  links: [
+    {
+      label: 'GitHub',
+      handle: '@Bharat270106',
+      href: 'https://github.com/Bharat270106',
+      kind: 'github',
+    },
+    {
+      label: 'LinkedIn',
+      handle: 'bharat-patel',
+      href: 'https://www.linkedin.com/in/bharat-patel-9002aa31a/',
+      kind: 'linkedin',
+    },
+    {
+      label: 'LeetCode',
+      handle: 'Bharat_02701',
+      href: 'https://leetcode.com/u/Bharat_02701/',
+      kind: 'leetcode',
+    },
+    {
+      label: 'Email',
+      handle: 'bharat.patel270609@gmail.com',
+      href: 'mailto:bharat.patel270609@gmail.com',
+      kind: 'email',
+    },
+  ] satisfies ProfileLink[],
+};
+
+export const MARQUEE_ROW_ONE = [
+  'PROBLEM SOLVING',
+  'NANOGPT FROM SCRATCH',
+  'PYTORCH',
+  'AI / ML INTERN',
+  'SOFTWARE DEVELOPMENT',
+  'DATA STRUCTURES',
+  'CAUSAL SELF-ATTENTION',
+];
+
+export const MARQUEE_ROW_TWO = [
+  'PARUL UNIVERSITY · 6TH SEM',
+  'CONTINUOUS LEARNER',
+  'TRANSFORMERS',
+  'TYPESCRIPT & REACT',
+  'PYTHON & C++',
+  'CLEAN ALGORITHMS',
+  'MUSIC & DEEP FLOW',
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: 'aiml',
+    title: 'AI / ML & Deep Learning',
+    subtitle: 'Foundations from Andrej Karpathy’s nanoGPT & PyTorch',
+    accent: 'sky',
+    items: [
+      'Python',
+      'PyTorch',
+      'Transformers',
+      'Self-Attention',
+      'NumPy',
+      'Pandas',
+      'Scikit-Learn',
+      'Tokenization (BPE)',
+    ],
+  },
+  {
+    id: 'swe',
+    title: 'Software Engineering',
+    subtitle: 'Writing clean, testable, maintainable backend & tooling code',
+    accent: 'amber',
+    items: [
+      'C++',
+      'Python',
+      'Node.js',
+      'FastAPI',
+      'REST APIs',
+      'SQL / PostgreSQL',
+      'Git & GitHub',
+      'Linux CLI',
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend & Spatial UI',
+    subtitle: 'Interactive interfaces that make ML tools approachable',
+    accent: 'indigo',
+    items: [
+      'TypeScript',
+      'React',
+      'Tailwind CSS',
+      'Motion',
+      'HTML5 & CSS3',
+      'Responsive Design',
+    ],
+  },
+  {
+    id: 'cs',
+    title: 'Problem Solving & CS Core',
+    subtitle: 'Algorithmic rigor practiced consistently on LeetCode',
+    accent: 'emerald',
+    items: [
+      'Data Structures',
+      'Algorithms',
+      'Dynamic Programming',
+      'Graphs & Trees',
+      'OOP',
+      'DBMS',
+      'Operating Systems',
+      'Time/Space Complexity',
+    ],
+  },
+];
+
+export const NANOGPT_STAGES: NanoGptStage[] = [
+  {
+    id: 'tokenization',
+    step: '01',
+    title: 'Tokenization & Vocabulary',
+    tensorShape: '(B, T) → int64',
+    summary:
+      'Mapped raw text sequences into integer token IDs (character-level & BPE intuition) and constructed batched context windows of length T.',
+    codeHint: 'xb, yb = get_batch("train")  # shape: (batch_size, block_size)',
+  },
+  {
+    id: 'embeddings',
+    step: '02',
+    title: 'Token + Positional Embeddings',
+    tensorShape: '(B, T) → (B, T, C)',
+    summary:
+      'Combined learned token embedding tables with positional embeddings so each token carries both semantic identity and sequence order.',
+    codeHint: 'x = tok_emb(idx) + pos_emb(torch.arange(T, device=device))',
+  },
+  {
+    id: 'attention',
+    step: '03',
+    title: 'Causal Multi-Head Self-Attention',
+    tensorShape: '(B, nh, T, T) masked',
+    summary:
+      'Computed Query, Key, and Value projections, scaled dot-product affinities, and lower-triangular causal masking so tokens only attend to past context.',
+    codeHint: 'wei = (q @ k.transpose(-2, -1)) * (hs ** -0.5); wei = wei.masked_fill(tril == 0, -inf)',
+  },
+  {
+    id: 'mlp',
+    step: '04',
+    title: 'Residual Blocks, LayerNorm & MLP',
+    tensorShape: '(B, T, C) → (B, T, 4C) → (B, T, C)',
+    summary:
+      'Applied pre-LayerNorm residual connections around attention and a 2-layer feed-forward network (GELU/ReLU) to deepen token representations.',
+    codeHint: 'x = x + self.sa(self.ln1(x)); x = x + self.ffwd(self.ln2(x))',
+  },
+  {
+    id: 'sampling',
+    step: '05',
+    title: 'Cross-Entropy Loss & Generation',
+    tensorShape: '(B, T, vocab_size)',
+    summary:
+      'Optimized next-token prediction via cross-entropy with AdamW, then sampled new tokens autoregressively using softmax probabilities.',
+    codeHint: 'probs = F.softmax(logits[:, -1, :], dim=-1); idx_next = torch.multinomial(probs, 1)',
+  },
+];
+
+export const AMBIENT_TRACKS: AmbientTrack[] = [
+  {
+    id: 'late-night',
+    title: 'Late Night Coding',
+    mood: 'Warm Lo-Fi Rhodes',
+    bpm: 72,
+    notes: [261.63, 329.63, 392.0, 493.88], // Cmaj7
+  },
+  {
+    id: 'attention-flow',
+    title: 'Transformer Study',
+    mood: 'Deep Ambient Pad',
+    bpm: 64,
+    notes: [220.0, 261.63, 329.63, 392.0], // Am7
+  },
+  {
+    id: 'dsa-sprint',
+    title: 'DSA Focus Mode',
+    mood: 'Clean Synth Chords',
+    bpm: 84,
+    notes: [174.61, 220.0, 261.63, 329.63], // Fmaj7
+  },
+];

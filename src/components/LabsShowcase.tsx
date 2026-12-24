@@ -126,15 +126,26 @@ export function LabsShowcase() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-zinc-400">
                 <span>Click any stage on the left to inspect tensor flow</span>
-                <a
-                  href="https://github.com/Bharat270106"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200"
-                >
-                  <span>Follow upcoming repos on GitHub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://nanogpt-lab.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-emerald-300 hover:text-emerald-200"
+                  >
+                    <span>Launch Live Attention Lab</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://github.com/Bharat270106/nanogpt-lab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200"
+                  >
+                    <span>View Source on GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -223,11 +234,13 @@ export function LabsShowcase() {
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               {
-                tag: 'AI / ML',
-                title: 'nanoGPT Code Repo & Tokenizer Visualizer',
-                status: 'Planned Next',
+                tag: 'AI / ML · Live',
+                title: 'nanoGPT Lab & Attention Inspector',
+                status: 'Shipped',
                 detail:
-                  'Cleanly documented PyTorch training script with attention-weight inspection and sample generation.',
+                  'From-scratch Char & BPE GPT models trained on Indian lyrical poetry, FastAPI SSE streaming, and causal self-attention heatmaps.',
+                liveUrl: 'https://nanogpt-lab.vercel.app',
+                repoUrl: 'https://github.com/Bharat270106/nanogpt-lab',
               },
               {
                 tag: 'Backend + AI',
@@ -251,7 +264,13 @@ export function LabsShowcase() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-indigo-300">{item.tag}</span>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] ${
+                        item.status === 'Shipped'
+                          ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-300'
+                          : 'border-white/10 bg-white/5 text-zinc-300'
+                      }`}
+                    >
                       {item.status}
                     </span>
                   </div>
@@ -260,6 +279,32 @@ export function LabsShowcase() {
                   </h4>
                   <p className="mt-2 text-xs leading-relaxed text-zinc-400">{item.detail}</p>
                 </div>
+                {(item.liveUrl || item.repoUrl) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3 text-xs">
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-emerald-300 hover:text-emerald-200"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    {item.repoUrl && (
+                      <a
+                        href={item.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

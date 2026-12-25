@@ -2,125 +2,165 @@ import { useEffect, useRef, useState } from 'react';
 import { AMBIENT_TRACKS } from '../data/portfolioData';
 
 /**
- * Generates a gentle, low-volume ambient synth chord pad via Web Audio API
- * so the portfolio's music toggle works offline with zero external audio dependencies.
+ * Plays the curated portfolio MP3 playlist via HTMLAudioElement
+ * with volume control, seeking, track switching, and automatic queue advance.
  */
 export function useAmbientSynth() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
-  const [volume, setVolume] = useState(0.2);
+  const [volume, setVolume] = useState(0.5);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
-  const ctxRef = useRef<AudioContext | null>(null);
-  const gainRef = useRef<GainNode | null>(null);
-  const oscsRef = useRef<OscillatorNode[]>([]);
-  const pulseTimerRef = useRef<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const trackIndexRef = useRef(0);
+  const volumeRef = useRef(0.5);
+  const isPlayingRef = useRef(false);
 
   const activeTrack = AMBIENT_TRACKS[trackIndex];
 
-  function stopVoices() {
-    if (pulseTimerRef.current !== null) {
-      window.clearInterval(pulseTimerRef.current);
-      pulseTimerRef.current = null;
+  function getAudio(): HTMLAudioElement {
+    if (!audioRef.current) {
+      const audio = new Audio(AMBIENT_TRACKS[trackIndexRef.current].src);
+      audio.preload = 'metadata';
+      audio.volume = volumeRef.current;
+      audioRef.current = audio;
     }
-    for (const osc of oscsRef.current) {
-      try {
-        osc.stop();
-        osc.disconnect();
-      } catch {
-        // Ignore already-stopped oscillators
-      }
-    }
-    oscsRef.current = [];
+    return audioRef.current;
   }
 
-  function startVoices(track = activeTrack, currentVolume = volume) {
-    stopVoices();
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-
-    if (!ctxRef.current) {
-      ctxRef.current = new AudioCtx();
+  function playIndex(idx: number) {
+    const audio = getAudio();
+    const targetTrack = AMBIENT_TRACKS[idx];
+    if (!audio.src.endsWith(targetTrack.src)) {
+      audio.src = targetTrack.src;
+      audio.currentTime = 0;
+      setCurrentTime(0);
+      setDuration(0);
     }
-    const ctx = ctxRef.current;
-    if (ctx.state === 'suspended') {
-      void ctx.resume();
-    }
+    audio.volume = volumeRef.current;
+    void audio
+      .play()
+      .then(() => {
+        isPlayingRef.current = true;
+        setIsPlaying(true);
+      })
+      .catch(() => {
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+      });
+  }
 
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(currentVolume * 0.18, ctx.currentTime);
+  function play() {
+    playIndex(trackIndexRef.current);
+  }
 
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(720, ctx.currentTime);
-
-    filter.connect(masterGain);
-    masterGain.connect(ctx.destination);
-    gainRef.current = masterGain;
-
-    const created: OscillatorNode[] = [];
-    for (let i = 0; i < track.notes.length; i++) {
-      const osc = ctx.createOscillator();
-      osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(track.notes[i], ctx.currentTime);
-      osc.detune.setValueAtTime((i - 1.5) * 4, ctx.currentTime);
-      osc.connect(filter);
-      osc.start();
-      created.push(osc);
-    }
-    oscsRef.current = created;
-
-    // Gentle breathing filter modulation synced to track BPM
-    let beat = 0;
-    const stepMs = Math.round((60 / track.bpm) * 1000);
-    pulseTimerRef.current = window.setInterval(() => {
-      if (!ctxRef.current) return;
-      beat += 1;
-      const targetFreq = beat % 2 === 0 ? 860 : 540;
-      filter.frequency.setTargetAtTime(targetFreq, ctxRef.current.currentTime, 0.35);
-    }, stepMs);
+  function pause() {
+    const audio = getAudio();
+    audio.pause();
+    isPlayingRef.current = false;
+    setIsPlaying(false);
   }
 
   function togglePlay() {
-    if (isPlaying) {
-      stopVoices();
-      setIsPlaying(false);
+    if (isPlayingRef.current) {
+      pause();
     } else {
-      startVoices(activeTrack, volume);
-      setIsPlaying(true);
+      play();
+    }
+  }
+
+  function selectTrack(idx: number) {
+    const bounded = ((idx % AMBIENT_TRACKS.length) + AMBIENT_TRACKS.length) % AMBIENT_TRACKS.length;
+    trackIndexRef.current = bounded;
+    setTrackIndex(bounded);
+    setCurrentTime(0);
+    setDuration(0);
+
+    const audio = getAudio();
+    audio.src = AMBIENT_TRACKS[bounded].src;
+    audio.currentTime = 0;
+
+    if (isPlayingRef.current) {
+      playIndex(bounded);
     }
   }
 
   function nextTrack() {
-    const nextIdx = (trackIndex + 1) % AMBIENT_TRACKS.length;
-    setTrackIndex(nextIdx);
-    if (isPlaying) {
-      startVoices(AMBIENT_TRACKS[nextIdx], volume);
+    selectTrack(trackIndexRef.current + 1);
+  }
+
+  function prevTrack() {
+    selectTrack(trackIndexRef.current - 1);
+  }
+
+  function seek(timeSec: number) {
+    const audio = getAudio();
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      const clamped = Math.max(0, Math.min(timeSec, audio.duration));
+      audio.currentTime = clamped;
+      setCurrentTime(clamped);
     }
   }
 
   function updateVolume(nextVol: number) {
+    volumeRef.current = nextVol;
     setVolume(nextVol);
-    if (gainRef.current && ctxRef.current) {
-      gainRef.current.gain.setTargetAtTime(nextVol * 0.18, ctxRef.current.currentTime, 0.08);
+    if (audioRef.current) {
+      audioRef.current.volume = nextVol;
     }
   }
 
   useEffect(() => {
+    const audio = getAudio();
+
+    function handleTimeUpdate() {
+      setCurrentTime(audio.currentTime || 0);
+    }
+
+    function handleLoadedMetadata() {
+      setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+    }
+
+    function handleEnded() {
+      const nextIdx = (trackIndexRef.current + 1) % AMBIENT_TRACKS.length;
+      trackIndexRef.current = nextIdx;
+      setTrackIndex(nextIdx);
+      setCurrentTime(0);
+      setDuration(0);
+      playIndex(nextIdx);
+    }
+
+    audio.addEventListener('timeupdate', handleTimeUpdate);
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+    audio.addEventListener('durationchange', handleLoadedMetadata);
+    audio.addEventListener('ended', handleEnded);
+
     return () => {
-      stopVoices();
-      if (ctxRef.current) {
-        void ctxRef.current.close();
-        ctxRef.current = null;
-      }
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('durationchange', handleLoadedMetadata);
+      audio.removeEventListener('ended', handleEnded);
+      audio.pause();
+      audio.src = '';
+      audioRef.current = null;
     };
   }, []);
 
   return {
     isPlaying,
     activeTrack,
+    trackIndex,
     volume,
+    currentTime,
+    duration,
+    play,
+    pause,
     togglePlay,
     nextTrack,
+    prevTrack,
+    selectTrack,
+    seek,
     updateVolume,
   };
 }

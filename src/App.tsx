@@ -12,8 +12,22 @@ import { TechStackSection } from './components/TechStackSection';
 import { useAmbientSynth } from './hooks/useAmbientSynth';
 
 export function App() {
-  const { isPlaying, activeTrack, volume, togglePlay, nextTrack, updateVolume } =
-    useAmbientSynth();
+  const {
+    isPlaying,
+    activeTrack,
+    trackIndex,
+    volume,
+    currentTime,
+    duration,
+    play,
+    pause,
+    togglePlay,
+    nextTrack,
+    prevTrack,
+    selectTrack,
+    seek,
+    updateVolume,
+  } = useAmbientSynth();
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
@@ -30,9 +44,17 @@ export function App() {
           <AboutMusicBento
             isPlaying={isPlaying}
             activeTrack={activeTrack}
+            trackIndex={trackIndex}
             volume={volume}
+            currentTime={currentTime}
+            duration={duration}
+            onPlay={play}
+            onPause={pause}
             onTogglePlay={togglePlay}
             onNextTrack={nextTrack}
+            onPrevTrack={prevTrack}
+            onSelectTrack={selectTrack}
+            onSeek={seek}
             onVolumeChange={updateVolume}
           />
           <TechStackSection />

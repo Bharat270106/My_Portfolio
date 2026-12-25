@@ -1,34 +1,39 @@
-import {
-  ArrowUpRight,
-  Brain,
-  Code2,
-  GraduationCap,
-  Headphones,
-  Pause,
-  Play,
-  SkipForward,
-  Volume2,
-} from 'lucide-react';
+import { ArrowUpRight, Brain, Code2, GraduationCap, Headphones } from 'lucide-react';
 import { motion } from 'motion/react';
-import { AMBIENT_TRACKS, type AmbientTrack, PROFILE } from '../data/portfolioData';
+import { type AmbientTrack, PROFILE } from '../data/portfolioData';
+import { RetroMusicPlayer } from './RetroMusicPlayer';
 
 interface AboutMusicBentoProps {
   isPlaying: boolean;
   activeTrack: AmbientTrack;
+  trackIndex: number;
   volume: number;
+  currentTime: number;
+  duration: number;
+  onPlay: () => void;
+  onPause: () => void;
   onTogglePlay: () => void;
   onNextTrack: () => void;
+  onPrevTrack: () => void;
+  onSelectTrack: (idx: number) => void;
+  onSeek: (seconds: number) => void;
   onVolumeChange: (val: number) => void;
 }
-
-const EQ_BARS = [0.45, 0.9, 0.65, 1.0, 0.55, 0.8, 0.5];
 
 export function AboutMusicBento({
   isPlaying,
   activeTrack,
+  trackIndex,
   volume,
+  currentTime,
+  duration,
+  onPlay,
+  onPause,
   onTogglePlay,
   onNextTrack,
+  onPrevTrack,
+  onSelectTrack,
+  onSeek,
   onVolumeChange,
 }: AboutMusicBentoProps) {
   return (
@@ -100,108 +105,24 @@ export function AboutMusicBento({
           </div>
         </motion.article>
 
-        {/* Right Column: Music Player + LeetCode Card */}
+        {/* Right Column: Retro Music Player + LeetCode Card */}
         <div className="flex flex-col gap-5 lg:col-span-5">
-          {/* Interactive Web Audio Music & Flow Widget */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="spatial-card relative overflow-hidden rounded-3xl p-6"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[11px] tracking-wider text-amber-300 uppercase">
-                  Music &amp; Flow State
-                </p>
-                <h3 className="font-display mt-1 text-xl font-bold text-white">
-                  {activeTrack.title}
-                </h3>
-                <p className="text-xs text-zinc-400">
-                  {activeTrack.mood} · {activeTrack.bpm} BPM · Web Audio Synth
-                </p>
-              </div>
-
-              {/* Animated Equalizer */}
-              <div
-                aria-hidden="true"
-                className="flex h-9 items-end gap-1 rounded-xl border border-white/10 bg-black/40 px-2.5 py-2"
-              >
-                {EQ_BARS.map((height, i) => (
-                  <motion.span
-                    key={i}
-                    animate={
-                      isPlaying
-                        ? {
-                            scaleY: [0.3, height, 0.45, height * 0.85, 0.3],
-                          }
-                        : { scaleY: 0.25 }
-                    }
-                    transition={
-                      isPlaying
-                        ? {
-                            duration: 0.9 + i * 0.12,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                          }
-                        : { duration: 0.25 }
-                    }
-                    style={{ originY: 1 }}
-                    className="h-5 w-1 rounded-full bg-gradient-to-t from-sky-400 to-amber-300"
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={onTogglePlay}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition-transform hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <>
-                      <Pause className="h-3.5 w-3.5" />
-                      <span>Pause Vibe</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      <span>Play Focus Synth</span>
-                    </>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={onNextTrack}
-                  aria-label="Next ambient track"
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white cursor-pointer"
-                >
-                  <SkipForward className="h-3.5 w-3.5" />
-                  <span>
-                    {AMBIENT_TRACKS.findIndex((t) => t.id === activeTrack.id) + 1}/
-                    {AMBIENT_TRACKS.length}
-                  </span>
-                </button>
-              </div>
-
-              <label className="flex items-center gap-2 text-xs text-zinc-400">
-                <Volume2 className="h-3.5 w-3.5 text-zinc-400" />
-                <input
-                  type="range"
-                  min={0.05}
-                  max={0.45}
-                  step={0.05}
-                  value={volume}
-                  onChange={(e) => onVolumeChange(Number(e.target.value))}
-                  aria-label="Ambient synth volume"
-                  className="h-1.5 w-20 accent-sky-400 cursor-pointer"
-                />
-              </label>
-            </div>
-          </motion.div>
+          <RetroMusicPlayer
+            isPlaying={isPlaying}
+            activeTrack={activeTrack}
+            trackIndex={trackIndex}
+            volume={volume}
+            currentTime={currentTime}
+            duration={duration}
+            onPlay={onPlay}
+            onPause={onPause}
+            onTogglePlay={onTogglePlay}
+            onNextTrack={onNextTrack}
+            onPrevTrack={onPrevTrack}
+            onSelectTrack={onSelectTrack}
+            onSeek={onSeek}
+            onVolumeChange={onVolumeChange}
+          />
 
           {/* LeetCode Problem Solving Card */}
           <motion.a

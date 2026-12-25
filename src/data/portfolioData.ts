@@ -25,9 +25,9 @@ export interface NanoGptStage {
 export interface AmbientTrack {
   id: string;
   title: string;
+  artist: string;
   mood: string;
-  bpm: number;
-  notes: number[];
+  src: string;
 }
 
 export const PROFILE = {
@@ -204,24 +204,38 @@ export const NANOGPT_STAGES: NanoGptStage[] = [
 
 export const AMBIENT_TRACKS: AmbientTrack[] = [
   {
-    id: 'late-night',
-    title: 'Late Night Coding',
-    mood: 'Warm Lo-Fi Rhodes',
-    bpm: 72,
-    notes: [261.63, 329.63, 392.0, 493.88], // Cmaj7
+    id: 'alfaaz',
+    title: 'Alfaaz',
+    artist: 'Hamza Malik × Zain Zohaib',
+    mood: 'Late Night Flow',
+    src: '/audio/alfaaz.mp3',
   },
   {
-    id: 'attention-flow',
-    title: 'Transformer Study',
-    mood: 'Deep Ambient Pad',
-    bpm: 64,
-    notes: [220.0, 261.63, 329.63, 392.0], // Am7
+    id: 'bairan',
+    title: 'Bairan',
+    artist: 'Banjaare',
+    mood: 'Deep Focus Groove',
+    src: '/audio/bairan.mp3',
   },
   {
-    id: 'dsa-sprint',
-    title: 'DSA Focus Mode',
-    mood: 'Clean Synth Chords',
-    bpm: 84,
-    notes: [174.61, 220.0, 261.63, 329.63], // Fmaj7
+    id: 'oh-sahib',
+    title: 'Oh Sahib',
+    artist: 'Zain Zohaib',
+    mood: 'Soulful Coding Vibe',
+    src: '/audio/oh-sahib.mp3',
+  },
+  {
+    id: 'samandar',
+    title: 'Samandar',
+    artist: 'Late Night Hustle',
+    mood: 'Midnight Drive',
+    src: '/audio/samandar.mp3',
+  },
+  {
+    id: 'theekh-hu-mei',
+    title: 'Theekh Hu Mei',
+    artist: 'Emiway Bantai × Hellac',
+    mood: 'Whole Heartedly',
+    src: '/audio/theekh-hu-mei.mp3',
   },
 ];

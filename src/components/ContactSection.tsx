@@ -36,14 +36,14 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
         />
 
         <p className="font-mono text-xs tracking-widest text-sky-400 uppercase">
-          05 / Open for Internships
+          05 / Open to Opportunities
         </p>
         <h2 className="hero-gradient-text font-display mx-auto mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">
           Ready to learn fast and contribute.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-          Looking for <span className="text-white">AI/ML</span> or{' '}
-          <span className="text-white">Software Development</span> internship opportunities where I
+          Open to <span className="text-white">AI/ML</span> and{' '}
+          <span className="text-white">Software Development</span> roles where I
           can solve real engineering problems, ship clean code, and grow with a strong team.
         </p>
 

@@ -33,7 +33,7 @@ export function TechStackSection() {
           </h2>
         </div>
         <p className="max-w-md text-sm text-zinc-400">
-          Curated around what matters most for an AI/ML and SWE internship: strong Python &amp;
+          Curated around what matters most for AI/ML and software engineering: strong Python &amp;
           PyTorch foundations paired with clean CS fundamentals.
         </p>
       </div>

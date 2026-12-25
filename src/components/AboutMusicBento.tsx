@@ -68,8 +68,8 @@ export function AboutMusicBento({
 
           <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
             I&apos;m <span className="font-semibold text-white">{PROFILE.fullName}</span>, an
-            undergraduate engineering student actively seeking an{' '}
-            <span className="text-sky-300">AI/ML or Software Development Internship</span>. I thrive
+            undergraduate engineering student focused on{' '}
+            <span className="text-sky-300">AI/ML and Software Engineering</span>. I thrive
             when dissecting unfamiliar systems—whether it&apos;s optimizing an algorithm&apos;s time
             complexity or tracing how matrix multiplications power causal self-attention in Andrej
             Karpathy&apos;s <span className="font-mono text-amber-300">nanoGPT</span>.

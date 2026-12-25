@@ -35,7 +35,7 @@ export const PROFILE = {
   fullName: 'Bharat Patel',
   university: 'Parul University',
   semester: '6th Semester · B.Tech CSE',
-  targetRole: 'AI/ML & Software Development Intern',
+  targetRole: 'AI/ML & Software Engineer',
   email: 'bharat.patel270609@gmail.com',
   tagline:
     '6th-semester Computer Science student building from first principles—combining sharp algorithmic problem solving, transformer architecture study (nanoGPT), and a deep love for music-fueled focus.',
@@ -71,7 +71,7 @@ export const MARQUEE_ROW_ONE = [
   'PROBLEM SOLVING',
   'NANOGPT FROM SCRATCH',
   'PYTORCH',
-  'AI / ML INTERN',
+  'AI / ML ENGINEER',
   'SOFTWARE DEVELOPMENT',
   'DATA STRUCTURES',
   'CAUSAL SELF-ATTENTION',

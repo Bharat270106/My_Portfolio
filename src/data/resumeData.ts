@@ -16,7 +16,7 @@ export const RESUME_DATA = {
   portfolioUrl: 'https://bharat-patel-portfolio.vercel.app',
   portfolioDisplay: 'bharat-patel-portfolio.vercel.app',
   summary:
-    'First-principles B.Tech Computer Science undergraduate (6th Semester) bridging transformer internals in PyTorch via nanoGPT, full-stack TypeScript & React engineering, and disciplined algorithmic problem solving. Seeking an AI/ML or Software Development Internship to contribute clean, testable code and ramp rapidly on production engineering teams.',
+    'First-principles B.Tech Computer Science undergraduate (6th Semester) bridging transformer internals in PyTorch via nanoGPT, full-stack TypeScript & React engineering, and disciplined algorithmic problem solving. Focused on AI/ML and Software Engineering roles to contribute clean, testable code and ship high-impact systems on production engineering teams.',
   skills: [
     {
       category: 'AI / ML & Deep Learning',

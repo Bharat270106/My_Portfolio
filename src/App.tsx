@@ -13,15 +13,16 @@ import { useAmbientSynth } from './hooks/useAmbientSynth';
 
 export function App() {
   const {
+    isPowered,
     isPlaying,
     activeTrack,
     trackIndex,
     volume,
     currentTime,
     duration,
-    play,
-    pause,
+    togglePower,
     togglePlay,
+    toggleFromNavbar,
     nextTrack,
     prevTrack,
     selectTrack,
@@ -35,21 +36,21 @@ export function App() {
       <div className="spatial-grid min-h-screen bg-[#0C0C0C] text-[#F5F5F7]">
         <Navbar
           isMusicPlaying={isPlaying}
-          onToggleMusic={togglePlay}
+          onToggleMusic={toggleFromNavbar}
           onOpenResume={() => setIsResumeOpen(true)}
         />
         <main>
           <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
           <KineticMarquee />
           <AboutMusicBento
+            isPowered={isPowered}
             isPlaying={isPlaying}
             activeTrack={activeTrack}
             trackIndex={trackIndex}
             volume={volume}
             currentTime={currentTime}
             duration={duration}
-            onPlay={play}
-            onPause={pause}
+            onTogglePower={togglePower}
             onTogglePlay={togglePlay}
             onNextTrack={nextTrack}
             onPrevTrack={prevTrack}

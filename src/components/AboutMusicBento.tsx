@@ -4,14 +4,14 @@ import { type AmbientTrack, PROFILE } from '../data/portfolioData';
 import { RetroMusicPlayer } from './RetroMusicPlayer';
 
 interface AboutMusicBentoProps {
+  isPowered: boolean;
   isPlaying: boolean;
   activeTrack: AmbientTrack;
   trackIndex: number;
   volume: number;
   currentTime: number;
   duration: number;
-  onPlay: () => void;
-  onPause: () => void;
+  onTogglePower: () => void;
   onTogglePlay: () => void;
   onNextTrack: () => void;
   onPrevTrack: () => void;
@@ -21,14 +21,14 @@ interface AboutMusicBentoProps {
 }
 
 export function AboutMusicBento({
+  isPowered,
   isPlaying,
   activeTrack,
   trackIndex,
   volume,
   currentTime,
   duration,
-  onPlay,
-  onPause,
+  onTogglePower,
   onTogglePlay,
   onNextTrack,
   onPrevTrack,
@@ -108,14 +108,14 @@ export function AboutMusicBento({
         {/* Right Column: Retro Music Player + LeetCode Card */}
         <div className="flex flex-col gap-5 lg:col-span-5">
           <RetroMusicPlayer
+            isPowered={isPowered}
             isPlaying={isPlaying}
             activeTrack={activeTrack}
             trackIndex={trackIndex}
             volume={volume}
             currentTime={currentTime}
             duration={duration}
-            onPlay={onPlay}
-            onPause={onPause}
+            onTogglePower={onTogglePower}
             onTogglePlay={onTogglePlay}
             onNextTrack={onNextTrack}
             onPrevTrack={onPrevTrack}

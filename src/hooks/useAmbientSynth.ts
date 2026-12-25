@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { AMBIENT_TRACKS } from '../data/portfolioData';
 
 /**
- * Plays the curated portfolio MP3 playlist via HTMLAudioElement
- * with volume control, seeking, track switching, and automatic queue advance.
+ * Controls the Retro Audio Deck MP3 playlist via HTMLAudioElement
+ * with explicit power-cord state, pickarm/transport play-pause, seeking, and volume.
  */
 export function useAmbientSynth() {
+  const [isPowered, setIsPowered] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [volume, setVolume] = useState(0.5);
@@ -16,6 +17,7 @@ export function useAmbientSynth() {
   const trackIndexRef = useRef(0);
   const volumeRef = useRef(0.5);
   const isPlayingRef = useRef(false);
+  const isPoweredRef = useRef(false);
 
   const activeTrack = AMBIENT_TRACKS[trackIndex];
 
@@ -30,6 +32,7 @@ export function useAmbientSynth() {
   }
 
   function playIndex(idx: number) {
+    if (!isPoweredRef.current) return;
     const audio = getAudio();
     const targetTrack = AMBIENT_TRACKS[idx];
     if (!audio.src.endsWith(targetTrack.src)) {
@@ -52,6 +55,7 @@ export function useAmbientSynth() {
   }
 
   function play() {
+    if (!isPoweredRef.current) return;
     playIndex(trackIndexRef.current);
   }
 
@@ -63,6 +67,7 @@ export function useAmbientSynth() {
   }
 
   function togglePlay() {
+    if (!isPoweredRef.current) return;
     if (isPlayingRef.current) {
       pause();
     } else {
@@ -70,7 +75,36 @@ export function useAmbientSynth() {
     }
   }
 
+  function connectPower() {
+    isPoweredRef.current = true;
+    setIsPowered(true);
+  }
+
+  function disconnectPower() {
+    pause();
+    isPoweredRef.current = false;
+    setIsPowered(false);
+  }
+
+  function togglePower() {
+    if (isPoweredRef.current) {
+      disconnectPower();
+    } else {
+      connectPower();
+    }
+  }
+
+  function toggleFromNavbar() {
+    if (!isPoweredRef.current) {
+      connectPower();
+      play();
+      return;
+    }
+    togglePlay();
+  }
+
   function selectTrack(idx: number) {
+    if (!isPoweredRef.current) return;
     const bounded = ((idx % AMBIENT_TRACKS.length) + AMBIENT_TRACKS.length) % AMBIENT_TRACKS.length;
     trackIndexRef.current = bounded;
     setTrackIndex(bounded);
@@ -95,6 +129,7 @@ export function useAmbientSynth() {
   }
 
   function seek(timeSec: number) {
+    if (!isPoweredRef.current) return;
     const audio = getAudio();
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       const clamped = Math.max(0, Math.min(timeSec, audio.duration));
@@ -123,6 +158,7 @@ export function useAmbientSynth() {
     }
 
     function handleEnded() {
+      if (!isPoweredRef.current) return;
       const nextIdx = (trackIndexRef.current + 1) % AMBIENT_TRACKS.length;
       trackIndexRef.current = nextIdx;
       setTrackIndex(nextIdx);
@@ -148,6 +184,7 @@ export function useAmbientSynth() {
   }, []);
 
   return {
+    isPowered,
     isPlaying,
     activeTrack,
     trackIndex,
@@ -157,6 +194,10 @@ export function useAmbientSynth() {
     play,
     pause,
     togglePlay,
+    connectPower,
+    disconnectPower,
+    togglePower,
+    toggleFromNavbar,
     nextTrack,
     prevTrack,
     selectTrack,

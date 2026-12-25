@@ -28,6 +28,7 @@ export interface AmbientTrack {
   artist: string;
   mood: string;
   src: string;
+  cover: string;
 }
 
 export const PROFILE = {
@@ -209,6 +210,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     artist: 'Hamza Malik × Zain Zohaib',
     mood: 'Late Night Flow',
     src: '/audio/alfaaz.mp3',
+    cover: '/covers/alfaaz.jpg',
   },
   {
     id: 'bairan',
@@ -216,6 +218,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     artist: 'Banjaare',
     mood: 'Deep Focus Groove',
     src: '/audio/bairan.mp3',
+    cover: '/covers/bairan.jpg',
   },
   {
     id: 'oh-sahib',
@@ -223,13 +226,15 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     artist: 'Zain Zohaib',
     mood: 'Soulful Coding Vibe',
     src: '/audio/oh-sahib.mp3',
+    cover: '/covers/oh-sahib.jpg',
   },
   {
     id: 'samandar',
     title: 'Samandar',
-    artist: 'Late Night Hustle',
+    artist: 'Emiway Bantai',
     mood: 'Midnight Drive',
     src: '/audio/samandar.mp3',
+    cover: '/covers/samandar.jpg',
   },
   {
     id: 'theekh-hu-mei',
@@ -237,5 +242,6 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     artist: 'Emiway Bantai × Hellac',
     mood: 'Whole Heartedly',
     src: '/audio/theekh-hu-mei.mp3',
+    cover: '/covers/theekh-hu-mei.jpg',
   },
 ];

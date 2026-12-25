@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bharat Patel — Resume (AI/ML &amp; Software Development Intern)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 11mm 13mm 11mm 13mm;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --ink: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #475569;
+        --accent: #0369a1;
+        --accent-soft: #e0f2fe;
+        --rule: #cbd5e1;
+        --chip-bg: #f8fafc;
+        --chip-border: #e2e8f0;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: var(--ink);
+        font-family: 'Inter', 'Lato', system-ui, -apple-system, sans-serif;
+        font-size: 9.4pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Screen preview frame */
+      @media screen {
+        body {
+          background: #0f172a;
+          padding: 28px 16px;
+        }
+        .page {
+          width: 210mm;
+          min-height: 297mm;
+          margin: 0 auto;
+          padding: 11mm 13mm;
+          background: #ffffff;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+          border-radius: 4px;
+        }
+      }
+
+      @media print {
+        .page {
+          width: 100%;
+          padding: 0;
+          margin: 0;
+        }
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 9px;
+        margin-bottom: 11px;
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .name {
+        margin: 0;
+        font-size: 21pt;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .role-pill {
+        font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+        font-size: 8.3pt;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid #bae6fd;
+        padding: 2.5px 8px;
+        border-radius: 4px;
+        letter-spacing: 0.01em;
+      }
+
+      .contact-row {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+        font-size: 8.5pt;
+        color: var(--ink-secondary);
+      }
+
+      .contact-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .contact-label {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* Section headings */
+      section {
+        margin-bottom: 10px;
+      }
+
+      section:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 6px 0;
+        font-size: 8.8pt;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--rule);
+      }
+
+      /* Summary */
+      .summary {
+        margin: 0;
+        color: var(--ink-secondary);
+        font-size: 9.2pt;
+        line-height: 1.45;
+      }
+
+      .summary strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Skills matrix */
+      .skills-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3.5px;
+      }
+
+      .skill-row {
+        display: grid;
+        grid-template-columns: 148px 1fr;
+        gap: 8px;
+        align-items: baseline;
+        font-size: 8.9pt;
+      }
+
+      .skill-cat {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .skill-items {
+        color: var(--ink-secondary);
+      }
+
+      /* Entries (Projects / Education) */
+      .entry {
+        margin-bottom: 8.5px;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .entry-title {
+        margin: 0;
+        font-size: 9.8pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .entry-links {
+        font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+        font-size: 8pt;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .entry-meta {
+        margin-top: 1px;
+        margin-bottom: 3.5px;
+        font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+        font-size: 7.9pt;
+        color: var(--ink-muted);
+      }
+
+      .bullets {
+        margin: 0;
+        padding-left: 15px;
+      }
+
+      .bullets li {
+        margin-bottom: 2.5px;
+        color: var(--ink-secondary);
+        font-size: 8.95pt;
+        line-height: 1.4;
+      }
+
+      .bullets li:last-child {
+        margin-bottom: 0;
+      }
+
+      .bullets strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      code {
+        font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+        font-size: 8.1pt;
+        background: var(--chip-bg);
+        border: 1px solid var(--chip-border);
+        border-radius: 3px;
+        padding: 0 3.5px;
+        color: var(--ink);
+      }
+
+      /* Education */
+      .edu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .edu-school {
+        font-size: 9.7pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .edu-date {
+        font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+        font-size: 8.1pt;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .edu-degree {
+        margin-top: 1px;
+        font-size: 9pt;
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      .coursework {
+        margin-top: 3px;
+        font-size: 8.75pt;
+        color: var(--ink-muted);
+      }
+
+      .coursework strong {
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="header-top">
+          <h1 class="name">BHARAT PATEL</h1>
+          <span class="role-pill">AI/ML &amp; Software Development Intern</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-item">
+            <span class="contact-label">Location:</span>
+            <span>Nashik, India</span>
+          </span>
+          <span class="contact-item">
+            <span class="contact-label">Phone:</span>
+            <a href="tel:+919699899357">+91 9699899357</a>
+          </span>
+          <span class="contact-item">
+            <span class="contact-label">Email:</span>
+            <a href="mailto:bharat.patel270609@gmail.com">bharat.patel270609@gmail.com</a>
+          </span>
+          <span class="contact-item">
+            <span class="contact-label">Portfolio:</span>
+            <a href="https://bharat-patel-portfolio.vercel.app">bharat-patel-portfolio.vercel.app</a>
+          </span>
+          <span class="contact-item">
+            <span class="contact-label">GitHub:</span>
+            <a href="https://github.com/Bharat270106">github.com/Bharat270106</a>
+          </span>
+          <span class="contact-item">
+            <span class="contact-label">LinkedIn:</span>
+            <a href="https://www.linkedin.com/in/bharat-patel-9002aa31a/">linkedin.com/in/bharat-patel-9002aa31a</a>
+          </span>
+          <span class="contact-item">
+            <span class="contact-label">LeetCode:</span>
+            <a href="https://leetcode.com/u/Bharat_02701/">leetcode.com/u/Bharat_02701</a>
+          </span>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="section-title">Engineering Profile</h2>
+        <p class="summary">
+          First-principles B.Tech Computer Science undergraduate (6th Semester) bridging
+          <strong>transformer internals in PyTorch</strong> via <code>nanoGPT</code>,
+          <strong>full-stack TypeScript &amp; React engineering</strong>, and disciplined
+          <strong>algorithmic problem solving</strong>. Seeking an <strong>AI/ML</strong> or
+          <strong>Software Development Internship</strong> to contribute clean, testable code and
+          ramp rapidly on production engineering teams.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-list">
+          <div class="skill-row">
+            <span class="skill-cat">AI / ML &amp; Deep Learning</span>
+            <span class="skill-items">Python, PyTorch, Transformers (Decoder-Only), Causal Self-Attention, Tokenization (BPE), NumPy, Pandas, Scikit-Learn</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat">Languages &amp; Backend</span>
+            <span class="skill-items">C++, Python, TypeScript, Node.js, FastAPI, REST APIs, SQL / PostgreSQL</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat">Frontend &amp; Web</span>
+            <span class="skill-items">React 19, Tailwind CSS v4, Motion, Web Audio API, HTML5 &amp; CSS3, Vite, Responsive Design</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat">CS Core &amp; Tooling</span>
+            <span class="skill-items">Data Structures &amp; Algorithms, Dynamic Programming, Graphs &amp; Trees, OOP, DBMS, Operating Systems, Git &amp; GitHub, Linux CLI</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Featured Projects &amp; Deep Dives</h2>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">nanoGPT Lab &amp; Attention Inspector</h3>
+            <span class="entry-links">
+              <a href="https://nanogpt-lab.vercel.app">Live Demo</a> ·
+              <a href="https://github.com/Bharat270106/nanogpt-lab">GitHub</a>
+            </span>
+          </div>
+          <div class="entry-meta">Python · PyTorch · FastAPI · SSE Streaming · Causal Self-Attention · Vercel</div>
+          <ul class="bullets">
+            <li>
+              Built and deployed from-scratch <strong>Char &amp; BPE GPT models</strong> in PyTorch
+              trained on Indian lyrical poetry, implementing batched context windows
+              <code>(B, T)</code>, token + positional embeddings <code>(B, T, C)</code>, and
+              pre-LayerNorm residual transformer blocks.
+            </li>
+            <li>
+              Engineered <strong>causal multi-head self-attention</strong>
+              <code>(B, nh, T, T)</code> with lower-triangular <code>-inf</code> masking alongside
+              interactive <strong>attention heatmaps</strong> to inspect token-to-token weights.
+            </li>
+            <li>
+              Built a <strong>FastAPI SSE streaming</strong> inference pipeline for real-time
+              autoregressive <code>softmax</code> sampling and shipped the full interactive lab to
+              production on Vercel.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Spatial UI Developer Portfolio &amp; Interactive Pipeline Explorer</h3>
+            <span class="entry-links">
+              <a href="https://bharat-patel-portfolio.vercel.app">Live Demo</a> ·
+              <a href="https://github.com/Bharat270106/My_Portfolio">GitHub</a>
+            </span>
+          </div>
+          <div class="entry-meta">React 19 · TypeScript · Tailwind CSS v4 · Motion · Web Audio API · Vercel</div>
+          <ul class="bullets">
+            <li>
+              Engineered and deployed an interactive dark-canvas portfolio featuring a custom
+              <strong>5-stage nanoGPT pipeline explorer</strong> that traces decoder-only tensor
+              shapes from <code>(B, T)</code> batches to <code>(B, T, vocab_size)</code> logits.
+            </li>
+            <li>
+              Built a zero-dependency <strong>Web Audio API ambient focus synthesizer</strong>
+              (<code>AudioContext</code>, oscillators, low-pass filter, BPM-timed chord voicings)
+              synchronized across components via a custom <code>useAmbientSynth</code> hook.
+            </li>
+            <li>
+              Implemented pointer-driven <code>translate3d</code> magnetic hero physics,
+              dual-track kinetic marquees, sticky-stacking lab cards, and
+              <code>prefers-reduced-motion</code> accessibility support.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Algorithmic Problem Solving &amp; DSA Pattern Practice</h3>
+            <span class="entry-links">
+              <a href="https://leetcode.com/u/Bharat_02701/">LeetCode Profile</a>
+            </span>
+          </div>
+          <div class="entry-meta">C++ · Python · Data Structures &amp; Algorithms · Complexity Analysis</div>
+          <ul class="bullets">
+            <li>
+              Actively practice algorithmic problem solving on LeetCode across core patterns:
+              <strong>Two Pointers, Sliding Window, Recursion/Backtracking, Trees, Graphs, and Dynamic Programming</strong>.
+            </li>
+            <li>
+              Apply a structured 3-step engineering workflow: constraint analysis for
+              <code>O(n)</code> / <code>O(n log n)</code> targets, brute-force to optimal
+              data-structure refinement, and edge-case dry-run verification.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2 class="section-title">Active Build Roadmap</h2>
+        <ul class="bullets">
+          <li>
+            <strong>Document Q&amp;A API (FastAPI):</strong> Developing a text-chunking, vector
+            embedding, and retrieval pipeline exposed behind a typed REST endpoint.
+          </li>
+          <li>
+            <strong>Algorithm Pattern Notes &amp; Tracker:</strong> Organizing structured solutions
+            and complexity breakdowns for recurring LeetCode DSA patterns.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">Education</h2>
+        <div class="edu-row">
+          <span class="edu-school">Parul University</span>
+          <span class="edu-date">Expected Graduation: 2028 · 6th Semester</span>
+        </div>
+        <div class="edu-degree">
+          Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering · <strong>CGPA: 7.04 / 10</strong>
+        </div>
+        <div class="coursework">
+          <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented
+          Programming (OOP), Database Management Systems (DBMS), Operating Systems, Deep Learning
+          &amp; Transformer Architectures.
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

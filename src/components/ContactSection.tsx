@@ -1,10 +1,14 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Code2, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Code2, Copy, FileText, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROFILE } from '../data/portfolioData';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
-export function ContactSection() {
+interface ContactSectionProps {
+  onOpenResume: () => void;
+}
+
+export function ContactSection({ onOpenResume }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -32,7 +36,7 @@ export function ContactSection() {
         />
 
         <p className="font-mono text-xs tracking-widest text-sky-400 uppercase">
-          04 / Open for Internships
+          05 / Open for Internships
         </p>
         <h2 className="hero-gradient-text font-display mx-auto mt-3 max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">
           Ready to learn fast and contribute.
@@ -52,6 +56,15 @@ export function ContactSection() {
             <span>Email Me</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
+
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-400/10 px-5 py-3 text-sm font-semibold text-sky-300 transition-colors hover:border-sky-400/60 hover:bg-sky-400/20 hover:text-white cursor-pointer"
+          >
+            <FileText className="h-4 w-4" />
+            <span>View Resume</span>
+          </button>
 
           <button
             type="button"

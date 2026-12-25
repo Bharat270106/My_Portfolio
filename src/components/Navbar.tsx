@@ -1,9 +1,10 @@
-import { Disc3 } from 'lucide-react';
+import { Disc3, FileText } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface NavbarProps {
   isMusicPlaying: boolean;
   onToggleMusic: () => void;
+  onOpenResume: () => void;
 }
 
 const NAV_ITEMS = [
@@ -13,7 +14,7 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ isMusicPlaying, onToggleMusic }: NavbarProps) {
+export function Navbar({ isMusicPlaying, onToggleMusic, onOpenResume }: NavbarProps) {
   return (
     <motion.header
       initial={{ y: -16, opacity: 0 }}
@@ -44,19 +45,30 @@ export function Navbar({ isMusicPlaying, onToggleMusic }: NavbarProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleMusic}
-          aria-label={isMusicPlaying ? 'Pause focus music' : 'Play focus music'}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium tracking-wider uppercase transition-colors cursor-pointer ${
-            isMusicPlaying
-              ? 'border-sky-400/50 bg-sky-400/15 text-sky-300'
-              : 'border-white/15 bg-white/5 text-zinc-300 hover:border-white/30 hover:text-white'
-          }`}
-        >
-          <Disc3 className={`h-3.5 w-3.5 ${isMusicPlaying ? 'animate-spin' : ''}`} />
-          <span>{isMusicPlaying ? 'Vibing' : 'Music'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-400/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-sky-300 uppercase transition-colors hover:border-sky-400/60 hover:bg-sky-400/20 hover:text-white cursor-pointer"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            <span>Resume</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleMusic}
+            aria-label={isMusicPlaying ? 'Pause focus music' : 'Play focus music'}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium tracking-wider uppercase transition-colors cursor-pointer ${
+              isMusicPlaying
+                ? 'border-sky-400/50 bg-sky-400/15 text-sky-300'
+                : 'border-white/15 bg-white/5 text-zinc-300 hover:border-white/30 hover:text-white'
+            }`}
+          >
+            <Disc3 className={`h-3.5 w-3.5 ${isMusicPlaying ? 'animate-spin' : ''}`} />
+            <span>{isMusicPlaying ? 'Vibing' : 'Music'}</span>
+          </button>
+        </div>
       </nav>
     </motion.header>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Code2, Copy, Mail } from 'lucide-react';
+import { Check, Code2, Copy, FileText, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROFILE } from '../data/portfolioData';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
@@ -7,7 +7,11 @@ import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 const MAGNET_PADDING = 150;
 const MAGNET_STRENGTH = 3;
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenResume: () => void;
+}
+
+export function HeroSection({ onOpenResume }: HeroSectionProps) {
   const magnetRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0, active: false });
   const [copied, setCopied] = useState(false);
@@ -155,6 +159,15 @@ export function HeroSection() {
           transition={{ delay: 0.5, duration: 0.5 }}
           className="flex flex-wrap items-center gap-2.5 self-end"
         >
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/45 bg-black/65 px-4 py-2.5 text-xs font-semibold tracking-wider text-sky-300 uppercase backdrop-blur-md transition-colors hover:border-sky-400/75 hover:bg-black/80 hover:text-white cursor-pointer"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            <span>Resume</span>
+          </button>
+
           <button
             type="button"
             onClick={handleCopyEmail}

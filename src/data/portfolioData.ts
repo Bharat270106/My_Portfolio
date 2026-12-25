@@ -110,7 +110,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     subtitle: 'Writing clean, testable, maintainable backend & tooling code',
     accent: 'amber',
     items: [
+      'C',
       'C++',
+      'Java',
       'Python',
       'Node.js',
       'FastAPI',

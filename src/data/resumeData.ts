@@ -25,7 +25,7 @@ export const RESUME_DATA = {
     },
     {
       category: 'Languages & Backend',
-      items: 'C++, Python, TypeScript, Node.js, FastAPI, REST APIs, SQL / PostgreSQL',
+      items: 'C, C++, Java, Python, TypeScript, Node.js, FastAPI, REST APIs, SQL / PostgreSQL',
     },
     {
       category: 'Frontend & Web',

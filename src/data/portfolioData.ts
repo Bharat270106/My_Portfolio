@@ -103,6 +103,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Pandas',
       'Scikit-Learn',
       'Tokenization (BPE)',
+      'Hybrid RAG (BM25 + RRF)',
+      'FastEmbed',
     ],
   },
   {
@@ -119,6 +121,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'FastAPI',
       'REST APIs',
       'SQL / PostgreSQL',
+      'pgvector',
+      'Docker',
+      'Vercel',
       'Git & GitHub',
       'Linux CLI',
     ],

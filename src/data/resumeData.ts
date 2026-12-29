@@ -16,20 +16,22 @@ export const RESUME_DATA = {
   portfolioUrl: 'https://bharat-patel-portfolio.vercel.app',
   portfolioDisplay: 'bharat-patel-portfolio.vercel.app',
   summary:
-    'First-principles B.Tech Computer Science undergraduate (6th Semester) bridging transformer internals in PyTorch via nanoGPT, full-stack TypeScript & React engineering, and disciplined algorithmic problem solving. Focused on AI/ML and Software Engineering roles to contribute clean, testable code and ship high-impact systems on production engineering teams.',
+    'First-principles B.Tech Computer Science undergraduate (6th Semester) bridging hybrid retrieval systems (BM25 + pgvector RRF), transformer internals in PyTorch via nanoGPT, full-stack TypeScript & React engineering, and disciplined algorithmic problem solving. Focused on AI/ML and Software Engineering roles to contribute clean, testable code and ship high-impact systems on production engineering teams.',
   skills: [
     {
-      category: 'AI / ML & Deep Learning',
+      category: 'AI / ML & Retrieval',
       items:
-        'Python, PyTorch, Transformers (Decoder-Only), Causal Self-Attention, Tokenization (BPE), NumPy, Pandas, Scikit-Learn',
+        'Python, PyTorch, Hybrid RAG (BM25 + RRF), FastEmbed (bge-small-en-v1.5), Transformers (Decoder-Only), Causal Self-Attention, Tokenization (BPE), NumPy, Pandas, Scikit-Learn',
     },
     {
       category: 'Languages & Backend',
-      items: 'C, C++, Java, Python, TypeScript, Node.js, FastAPI, REST APIs, SQL / PostgreSQL',
+      items:
+        'C, C++, Java, Python, TypeScript, Node.js, FastAPI, REST / SSE APIs, PostgreSQL (pgvector HNSW + GIN tsvector), Neon',
     },
     {
-      category: 'Frontend & Web',
-      items: 'React 19, Tailwind CSS v4, Motion, Web Audio API, HTML5 & CSS3, Vite, Responsive Design',
+      category: 'Frontend & Infra',
+      items:
+        'React 19, Tailwind CSS v4, Motion, Web Audio API, Vite, Docker Compose, Vercel Services & WAF, Strict CSP, pytest, Vitest',
     },
     {
       category: 'CS Core & Tooling',
@@ -38,6 +40,19 @@ export const RESUME_DATA = {
     },
   ],
   projects: [
+    {
+      title: 'Hybrid RAG Codebase & Docs Assistant',
+      stack: 'Python · FastAPI · PostgreSQL (pgvector) · FastEmbed · React/TS · Docker · Neon · Vercel',
+      links: [
+        { label: 'Live Demo', href: 'https://hybrid-rag-assistant.vercel.app' },
+        { label: 'GitHub', href: 'https://github.com/Bharat270106/hybrid-rag-assistant' },
+      ],
+      bullets: [
+        'Architected a full-stack retrieval engine fusing PostgreSQL BM25 full-text search (tsvector GIN) and 384-dim dense vector cosine search (pgvector HNSW) via Reciprocal Rank Fusion (RRF k=60), with AST-aware Python and heading-aware Markdown chunkers tracking exact file:line citations.',
+        'Built an automated 40-Q&A /eval harness sweeping 256/512/1024-token chunks across BM25, Vector, and Hybrid RRF on an 18-file corpus: achieved 0.7484 MRR@10, 100% Recall@10, 0.0% hallucinated citations, and 15.14 ms p50 latency on live Neon Postgres.',
+        'Hardened for public deployment with pluggable LLM/embedding adapters, constant-time X-API-Key admin auth, SSRF-restricted GitHub zipball ingestion, zip-slip upload guards, strict CSP headers, Vercel WAF rules, and 100 backend + 24 frontend automated tests.',
+      ],
+    },
     {
       title: 'nanoGPT Lab & Attention Inspector',
       stack: 'Python · PyTorch · FastAPI · SSE Streaming · Causal Self-Attention · Vercel',
@@ -75,11 +90,6 @@ export const RESUME_DATA = {
     },
   ] satisfies ResumeProject[],
   roadmap: [
-    {
-      title: 'Document Q&A API (FastAPI)',
-      detail:
-        'Developing a text-chunking, vector embedding, and retrieval pipeline exposed behind a typed REST endpoint.',
-    },
     {
       title: 'Algorithm Pattern Notes & Tracker',
       detail:

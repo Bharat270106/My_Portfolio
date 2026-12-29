@@ -101,8 +101,8 @@ export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
               </p>
               <ul className="mt-3 space-y-2 text-xs text-zinc-300">
                 <li className="flex items-center justify-between border-b border-white/5 pb-2">
-                  <span>AI/ML &amp; Software Engineering Stack</span>
-                  <span className="font-mono text-sky-400">ATS</span>
+                  <span>Hybrid RAG Codebase &amp; Docs Assistant</span>
+                  <span className="font-mono text-emerald-300">Live · pgvector</span>
                 </li>
                 <li className="flex items-center justify-between border-b border-white/5 pb-2">
                   <span>nanoGPT Lab &amp; Attention Inspector</span>
@@ -114,7 +114,7 @@ export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
                 </li>
                 <li className="flex items-center justify-between">
                   <span>DSA &amp; Complexity Workflow</span>
-                  <span className="font-mono text-emerald-300">LeetCode</span>
+                  <span className="font-mono text-amber-300">LeetCode</span>
                 </li>
               </ul>
             </div>

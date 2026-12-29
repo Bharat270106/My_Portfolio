@@ -249,4 +249,12 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     src: '/audio/theekh-hu-mei.mp3',
     cover: '/covers/theekh-hu-mei.jpg',
   },
+  {
+    id: 'meri-zindagi-hai-tu',
+    title: 'Meri Zindagi Hai Tu',
+    artist: 'Asim Azhar × Sabri Sisters',
+    mood: 'Soulful Melody',
+    src: '/audio/meri-zindagi-hai-tu.mp3',
+    cover: '/covers/meri-zindagi-hai-tu.jpg',
+  },
 ];

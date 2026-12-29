@@ -210,6 +210,14 @@ export const NANOGPT_STAGES: NanoGptStage[] = [
 
 export const AMBIENT_TRACKS: AmbientTrack[] = [
   {
+    id: 'meri-zindagi-hai-tu',
+    title: 'Meri Zindagi Hai Tu',
+    artist: 'Asim Azhar × Sabri Sisters',
+    mood: 'Soulful Melody',
+    src: '/audio/meri-zindagi-hai-tu.mp3',
+    cover: '/covers/meri-zindagi-hai-tu.jpg',
+  },
+  {
     id: 'alfaaz',
     title: 'Alfaaz',
     artist: 'Hamza Malik × Zain Zohaib',
@@ -248,13 +256,5 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     mood: 'Whole Heartedly',
     src: '/audio/theekh-hu-mei.mp3',
     cover: '/covers/theekh-hu-mei.jpg',
-  },
-  {
-    id: 'meri-zindagi-hai-tu',
-    title: 'Meri Zindagi Hai Tu',
-    artist: 'Asim Azhar × Sabri Sisters',
-    mood: 'Soulful Melody',
-    src: '/audio/meri-zindagi-hai-tu.mp3',
-    cover: '/covers/meri-zindagi-hai-tu.jpg',
   },
 ];
